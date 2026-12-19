@@ -16,6 +16,9 @@
 #ifndef TXT_SHOP_H
 #define TXT_SHOP_H
 
+#include <stdint.h>
+
+#include "CharTypes.h"
 
 /*
  * Opens txtShop by allocating its directory.
@@ -24,7 +27,7 @@
  * The total length of all blobs must not exceed 255 strings.
  * Note that the blob(s) need to be loaded separately.
  */
-void TS_open(const uint8_t* numTxts,
+void TS_open(const uint8_t *numTxts,
              const uint8_t numBlobs);
 
 /*
@@ -50,7 +53,7 @@ void TS_close();
  *
  * The return value can be used by the caller for sanity check or validation.
  */
-uint8_t TS_loadBlob(const char* newBlob,
+uint8_t TS_loadBlob(const char8 *newBlob,
                     const uint8_t blobId);
 
 /*
@@ -61,7 +64,7 @@ uint8_t TS_loadBlob(const char* newBlob,
  * the first string has txtId 0, the second txtId 1, etc.
  * The string is immutable and remains valid until a new blob is loaded.
  */
-uint8_t TS_getTxt(const char** txtPtr,
+uint8_t TS_getTxt(const char8 **txtPtr,
                   const uint8_t txtId);
 
 #endif

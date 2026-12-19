@@ -1,0 +1,11 @@
+
+-std=c11
+-pedantic
+-g
+-fms-extensions
+-Wno-missing-prototypes
+-Wno-strict-prototypes
+
+-Iinclude
+-Isrc
+-Itest

@@ -4,14 +4,15 @@
 #include <stddef.h>
 #include <stdlib.h>
 #include <assert.h>
+
 #include "TxtShop.h"
 
 
 static uint8_t NumBlobs;
 static uint8_t TotalNumTxts = 0;
-static const uint8_t* NumTxts = NULL;
-static const char** Blobs = NULL;
-static uint16_t** Directory = NULL;
+static const uint8_t *NumTxts = NULL;
+static const char8 **Blobs = NULL;
+static uint16_t **Directory = NULL;
 
 
 void TS_open(const uint8_t* numTxts,
@@ -66,7 +67,7 @@ static uint8_t buildDirectory(const uint8_t blobId) {
 }
 
 
-uint8_t TS_loadBlob(const char* blob,
+uint8_t TS_loadBlob(const char8 *blob,
                     const uint8_t blobId) {
     assert(blobId < NumBlobs);
     assert(Directory != NULL);
@@ -89,7 +90,7 @@ static uint8_t getBlobId(const uint8_t txtId) {
 
 
 static uint8_t getBlobTxtId(const uint8_t txtId,
-                         const uint8_t blobId) {
+                            const uint8_t blobId) {
     uint8_t dirId = txtId;
     for (uint8_t blob = 0; blob < blobId; blob++) {
         dirId -= NumTxts[blob];
@@ -98,7 +99,8 @@ static uint8_t getBlobTxtId(const uint8_t txtId,
 }
 
 
-uint8_t TS_getTxt(const char** txtPtr, const uint8_t txtId) {
+uint8_t TS_getTxt(const char8 **txtPtr,
+                  const uint8_t txtId) {
     assert(txtId < TotalNumTxts);
     assert(Blobs != NULL);
     const uint8_t blobId = getBlobId(txtId);
